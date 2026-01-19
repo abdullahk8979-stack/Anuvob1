@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Complaint Tracking</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body{
+  background:#f5f6fb;
+  color:#1f2937;
+}
+
+/* Top Bar */
+.topbar{
+  height:60px;
+  background:#ffffff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 30px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.topbar .logo{
+  font-weight:700;
+  font-size:18px;
+}
+
+.topbar .right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.topbar input{
+  padding:8px 15px;
+  border-radius:20px;
+  border:none;
+  background:#f0f1f6;
+}
+
+.topbar img{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+}
+
+/* Main */
+.container{
+  max-width:1100px;
+  margin:30px auto;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:5px;
+}
+
+.cid{
+  color:#6b7280;
+  margin-bottom:25px;
+}
+
+/* Progress */
+.progress{
+  background:#fff;
+  padding:25px;
+  border-radius:15px;
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:25px;
+}
+
+.step{
+  text-align:center;
+  font-size:14px;
+}
+
+.step i{
+  display:block;
+  width:45px;
+  height:45px;
+  line-height:45px;
+  border-radius:50%;
+  color:#fff;
+  margin:0 auto 8px;
+}
+
+.pending i{background:#f5b942;}
+.assigned i{background:#3b82f6;}
+.progress-step i{background:#22c55e;}
+.resolved i{background:#16a34a;}
+.feedback i{background:#7c3aed;}
+
+/* Cards */
+.card{
+  background:#ffffff;
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 12px 30px rgba(0,0,0,0.05);
+}
+
+.card-left{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.card-left i{
+  font-size:22px;
+}
+
+.pending-icon{color:#f5b942;}
+.assigned-icon{color:#3b82f6;}
+.progress-icon{color:#22c55e;}
+
+.badge{
+  padding:7px 14px;
+  border-radius:20px;
+  font-size:13px;
+  color:#fff;
+  font-weight:600;
+}
+
+.yellow{background:#f5b942;}
+.blue{background:#3b82f6;}
+.green{background:#22c55e;}
+
+/* Feedback */
+.feedback-box{
+  width:45%;
+  background:#f7f6ff;
+  padding:15px;
+  border-radius:12px;
+}
+
+.feedback-box h4{
+  margin-bottom:5px;
+}
+
+.stars{
+  color:#facc15;
+  margin-bottom:5px;
+}
+
+.feedback-box button{
+  background:#7c3aed;
+  color:#fff;
+  border:none;
+  padding:8px 15px;
+  border-radius:10px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="logo">Complaint Tracking</div>
+  <div class="right">
+    <input type="text" placeholder="Search...">
+    <i class="fa-solid fa-bell"></i>
+    <img src="https://i.pravatar.cc/40">
+  </div>
+</div>
+
+<div class="container">
+  <h1>Complaint Tracking</h1>
+  <p class="cid">Complaint ID: <b>#NX-2026-001</b></p>
+
+  <div class="progress">
+    <div class="step pending">
+      <i class="fa-solid fa-hourglass"></i>
+      Pending
+    </div>
+    <div class="step assigned">
+      <i class="fa-solid fa-user"></i>
+      Assigned
+    </div>
+    <div class="step progress-step">
+      <i class="fa-solid fa-check"></i>
+      In Progress
+    </div>
+    <div class="step resolved">
+      <i class="fa-solid fa-check"></i>
+      Resolved
+    </div>
+    <div class="step feedback">
+      <i class="fa-solid fa-comment"></i>
+      Feedback Submitted
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-left">
+      <i class="fa-solid fa-hourglass pending-icon"></i>
+      <div>
+        <h3>Pending</h3>
+        <p>Complaint submitted, waiting approval.</p>
+      </div>
+    </div>
+    <span class="badge yellow">Awaiting Review</span>
+  </div>
+
+  <div class="card">
+    <div class="card-left">
+      <i class="fa-solid fa-user assigned-icon"></i>
+      <div>
+        <h3>Assigned</h3>
+        <p>John Smith · Customer Service</p>
+      </div>
+    </div>
+    <span class="badge blue">Assigned to Officer</span>
+  </div>
+
+  <div class="card">
+    <div class="card-left">
+      <i class="fa-solid fa-spinner progress-icon"></i>
+      <div>
+        <h3>In Progress</h3>
+        <p>Complaint is currently being investigated.</p>
+      </div>
+    </div>
+    <span class="badge green">Under Investigation</span>
+  </div>
+
+  <div class="card">
+    <div>
+      <h3>Resolved</h3>
+      <p>Internet connection issue fixed by resetting the router.</p>
+    </div>
+
+    <div class="feedback-box">
+      <h4>Feedback Submitted</h4>
+      <div class="stars">★★★★★</div>
+      <p>
+        Great job! The agent was very helpful and the problem was resolved quickly.
+      </p>
+      <button>View Details</button>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
